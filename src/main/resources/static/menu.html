@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Menu | Coffee Barista</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header id="appTopbar"></header>
+
+<main class="page-shell">
+    <div class="page-header">
+        <h1>Custom Coffee Menu</h1>
+        <button type="button" class="btn-outline" id="refreshMenuBtn">Refresh</button>
+    </div>
+
+    <section class="card">
+        <div class="card-head">
+            <h2 id="formHeading">Create Custom Coffee</h2>
+            <button type="button" class="btn-outline hidden" id="cancelEditBtn">Cancel Edit</button>
+        </div>
+
+        <div id="crudStatus" class="status-banner hidden" role="status"></div>
+
+        <form id="coffeeCrudForm">
+            <div class="crud-form-grid">
+                <div>
+                    <label class="field-label" for="coffeeNameInput">Coffee Name</label>
+                    <input
+                        id="coffeeNameInput"
+                        type="text"
+                        class="styled-input"
+                        maxlength="100"
+                        placeholder="e.g., Monsoon Cardamom Latte"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label class="field-label" for="moodSelectInput">Mood Pairing</label>
+                    <select id="moodSelectInput" class="styled-select">
+                        <option value="sleepy">Sleepy</option>
+                        <option value="happy">Happy</option>
+                        <option value="stressed">Stressed</option>
+                        <option value="bored">Bored</option>
+                        <option value="energetic">Energetic</option>
+                        <option value="focused">Need Focus</option>
+                        <option value="cozy">Rainy &amp; Cozy</option>
+                        <option value="creative">Creative</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="field-label" for="tempSelectInput">Temperature</label>
+                    <select id="tempSelectInput" class="styled-select">
+                        <option value="hot">Hot</option>
+                        <option value="cold">Iced / Cold</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="field-label" for="sugarSelectInput">Sugar Level</label>
+                    <select id="sugarSelectInput" class="styled-select">
+                        <option value="No Sugar">No Sugar</option>
+                        <option value="Light">Light</option>
+                        <option value="Regular" selected>Regular</option>
+                        <option value="Extra Sweet">Extra Sweet</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="field-label" for="priceInput">Price (INR)</label>
+                    <input
+                        id="priceInput"
+                        type="number"
+                        class="styled-input"
+                        min="40"
+                        max="2000"
+                        value="180"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label class="field-label" for="notesInput">Notes</label>
+                    <input
+                        id="notesInput"
+                        type="text"
+                        class="styled-input"
+                        maxlength="250"
+                        placeholder="e.g., Oat milk, roasted cinnamon"
+                    >
+                </div>
+            </div>
+
+            <div class="crud-form-actions">
+                <button type="submit" class="btn-primary" id="submitCrudBtn">Save to Database</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <div class="card-head">
+            <h2 id="menuListHeading">Saved Menu Items</h2>
+        </div>
+
+        <div class="search-bar">
+            <div class="search-input-wrap" id="searchInputWrap">
+                <input
+                    id="searchMenuInput"
+                    type="text"
+                    class="styled-input"
+                    placeholder="Search by coffee name or mood..."
+                >
+            </div>
+            <button type="button" class="btn-outline" id="searchMenuBtn">Search</button>
+        </div>
+
+        <div id="menuList" class="menu-list"></div>
+    </section>
+</main>
+
+<script src="/icons.js"></script>
+<script src="/shared.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>

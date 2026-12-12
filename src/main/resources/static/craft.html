@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Your Own Coffee | Coffee Barista</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header id="appTopbar"></header>
+
+<main class="craft-shell">
+    <div class="page-header">
+        <h1>Make Your Own Coffee</h1>
+        <div class="score-hud">
+            <div class="score-pill">
+                <span class="score-label">Craft Score</span>
+                <strong id="scoreValue">10/100</strong>
+            </div>
+            <div class="score-pill">
+                <span class="score-label">Barista Rank</span>
+                <strong id="rankLabel">Apprentice</strong>
+            </div>
+            <button type="button" class="btn-outline" id="resetBtn">Reset Cup</button>
+        </div>
+    </div>
+
+    <div class="craft-workspace">
+        <!-- Left: Live Interactive Canvas Stage -->
+        <section class="craft-stage-card">
+            <canvas id="craftCanvas" class="craft-canvas" aria-label="Interactive coffee cup preview"></canvas>
+
+            <div class="stage-meters">
+                <div class="meter-item">
+                    <div class="meter-head">
+                        <span>Espresso Shot</span>
+                        <span>Sweet Spot: 60–90%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-target" style="left: 50%; width: 40%;"></div>
+                        <div class="meter-fill espresso" id="espressoBar"></div>
+                    </div>
+                </div>
+
+                <div class="meter-item">
+                    <div class="meter-head">
+                        <span>Total Cup Fill (Milk + Espresso)</span>
+                        <span>Sweet Spot: 75–94%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-target" style="left: 75%; width: 19%;"></div>
+                        <div class="meter-fill milk" id="milkBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="craftToast" class="status-banner hidden" role="status"></div>
+
+            <div id="servedBanner" class="served-banner hidden">
+                <div id="servedSummary" class="served-summary"></div>
+                <div class="served-save-row">
+                    <input
+                        id="customDrinkName"
+                        type="text"
+                        class="styled-input"
+                        maxlength="100"
+                        placeholder="Name your creation (optional)..."
+                    >
+                    <button type="button" class="btn-outline" id="saveDbBtn">Save to Menu</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: Gamified Step-by-Step Controls -->
+        <section class="card craft-controls-card">
+            <div class="craft-step-block">
+                <div class="field-label">1. Select Cup</div>
+                <div class="craft-choice-grid" id="cupGrid"></div>
+            </div>
+
+            <div class="craft-step-block">
+                <div class="field-label">2. Select Saucer</div>
+                <div class="craft-choice-grid" id="saucerGrid"></div>
+            </div>
+
+            <div class="craft-step-block">
+                <div class="field-label">3. Brew Espresso Shot</div>
+                <div class="pour-actions">
+                    <button type="button" class="btn-pour" id="holdEspressoBtn">Hold to Pull Espresso</button>
+                    <button type="button" class="btn-outline" id="quickEspressoBtn">Auto Shot</button>
+                </div>
+            </div>
+
+            <div class="craft-step-block">
+                <div class="field-label">4. Choose &amp; Pour Steamed Milk</div>
+                <div class="chip-row" id="milkRow"></div>
+                <div class="pour-actions">
+                    <button type="button" class="btn-pour milk-btn" id="holdMilkBtn">Hold to Pour Milk</button>
+                    <button type="button" class="btn-outline" id="quickMilkBtn">Auto Pour</button>
+                </div>
+            </div>
+
+            <div class="craft-step-block">
+                <div class="meter-head">
+                    <span class="field-label" style="margin:0;">5. Sugar &amp; Sweetness</span>
+                    <span class="sugar-badge" id="sugarCountBadge">0 / 4 cubes</span>
+                </div>
+                <div class="chip-row" id="sugarRow" style="margin-top:10px;"></div>
+                <div class="pour-actions">
+                    <button type="button" class="btn-outline" id="addSugarBtn">Add Sugar Cube</button>
+                </div>
+            </div>
+
+            <div class="craft-step-block">
+                <div class="field-label">6. Latte Art Pattern</div>
+                <div class="craft-choice-grid" id="artGrid"></div>
+            </div>
+
+            <div class="craft-step-block">
+                <div class="field-label">7. Finish &amp; Garnish</div>
+                <div class="chip-row" id="toppingRow"></div>
+            </div>
+
+            <button type="button" class="btn-primary" id="serveBtn">Serve My Coffee</button>
+        </section>
+    </div>
+</main>
+
+<script src="/icons.js"></script>
+<script src="/shared.js"></script>
+<script src="/craft.js"></script>
+</body>
+</html>

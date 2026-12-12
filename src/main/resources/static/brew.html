@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Studio | Coffee Barista</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header id="appTopbar"></header>
+
+<main class="page-shell">
+    <div class="page-header">
+        <h1>Craft Your Mood Brew</h1>
+        <a href="/moods.html" class="btn-outline" id="viewMoodChartLink">View Mood Chart</a>
+    </div>
+
+    <section class="card">
+        <div class="same-mood-pill" id="sameMoodBanner">
+            <span class="icon-badge" id="sameMoodIconHost"></span>
+            <span id="sameMoodHeadline">Loading café mood count...</span>
+        </div>
+
+        <div class="field-label">Current Mood</div>
+        <div class="mood-grid" id="moodGrid" role="radiogroup" aria-label="Select your mood"></div>
+
+        <div class="two-col">
+            <div>
+                <div class="field-label">Temperature</div>
+                <div class="chip-row" id="tempOptions">
+                    <button type="button" class="option-chip active" data-value="any">Surprise Me</button>
+                    <button type="button" class="option-chip" data-value="hot">Hot</button>
+                    <button type="button" class="option-chip" data-value="cold">Iced / Cold</button>
+                </div>
+            </div>
+            <div>
+                <div class="field-label">Caffeine Strength</div>
+                <div class="chip-row" id="caffeineOptions">
+                    <button type="button" class="option-chip" data-value="gentle / low-caffeine">Gentle</button>
+                    <button type="button" class="option-chip active" data-value="balanced">Balanced</button>
+                    <button type="button" class="option-chip" data-value="double shot extra strong">Double Shot</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="two-col">
+            <div>
+                <label class="field-label" for="milkSelect">Milk / Base</label>
+                <select id="milkSelect" class="styled-select">
+                    <option value="regular dairy milk">Regular Dairy Milk</option>
+                    <option value="oat milk">Oat Milk</option>
+                    <option value="almond milk">Almond Milk</option>
+                    <option value="black decoction / no milk">Black / Pure Decoction</option>
+                    <option value="jaggery-sweetened milk">Jaggery Sweetened</option>
+                </select>
+            </div>
+            <div>
+                <label class="field-label" for="customCraving">Special Preference (Optional)</label>
+                <input
+                    id="customCraving"
+                    type="text"
+                    class="styled-input"
+                    maxlength="120"
+                    placeholder="e.g., lightly spiced, less sweet..."
+                >
+            </div>
+        </div>
+
+        <div class="field-label">Flavor Notes</div>
+        <div class="chip-row" id="flavorOptions">
+            <button type="button" class="flavor-chip" data-value="Cardamom">Cardamom</button>
+            <button type="button" class="flavor-chip" data-value="Cinnamon">Cinnamon</button>
+            <button type="button" class="flavor-chip" data-value="Dark Chocolate">Dark Chocolate</button>
+            <button type="button" class="flavor-chip" data-value="Caramel">Caramel</button>
+            <button type="button" class="flavor-chip" data-value="Hazelnut">Hazelnut</button>
+            <button type="button" class="flavor-chip" data-value="Vanilla">Vanilla</button>
+            <button type="button" class="flavor-chip" data-value="South Indian Filter Decoction">Filter Decoction</button>
+        </div>
+
+        <button type="button" id="brewButton" class="btn-primary">
+            Brew My Coffee
+        </button>
+
+        <div id="brewingLoader" class="brewing-loader hidden" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Brewing your personalized recipe...</span>
+        </div>
+
+        <article id="resultCard" class="result-card hidden" aria-live="polite">
+            <div class="result-header">
+                <div>
+                    <div class="served-for">Prepared for <span id="servedNickname" class="highlight-nick"></span></div>
+                    <h3 id="recipeTitle">Custom Brew</h3>
+                </div>
+                <div class="result-actions" id="resultActions">
+                    <button type="button" class="btn-outline" id="addToMenuBtn">Add to Menu</button>
+                    <button type="button" class="btn-outline" id="saveFavoriteBtn">Save</button>
+                    <button type="button" class="btn-outline" id="copyRecipeBtn">Copy</button>
+                </div>
+            </div>
+
+            <div id="recipeBody" class="recipe-body"></div>
+
+            <div class="barista-chat" id="baristaChatBox">
+                <div class="chat-title" id="chatTitleHost">Ask the Barista</div>
+                <div id="chatMessages" class="chat-messages"></div>
+                <form id="chatForm" class="chat-form">
+                    <input
+                        id="chatInput"
+                        type="text"
+                        class="styled-input"
+                        maxlength="200"
+                        placeholder="Ask about snack pairings, home brew methods, or substitutions..."
+                        required
+                    >
+                    <button type="submit" class="btn-send" id="chatSendBtn">Send</button>
+                </form>
+            </div>
+        </article>
+    </section>
+</main>
+
+<script src="/icons.js"></script>
+<script src="/shared.js"></script>
+<script src="/brew.js"></script>
+</body>
+</html>

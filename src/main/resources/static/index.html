@@ -3,170 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coffee Barista | Your AI Coffee Companion</title>
-    <style>
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5efe6;
-            color: #35251e;
-        }
-
-        header {
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #35251e;
-            color: #fff8ed;
-        }
-
-        .logo { font-size: 23px; font-weight: bold; }
-
-        .hero {
-            text-align: center;
-            padding: 65px 20px 35px;
-        }
-
-        .hero h1 {
-            font-family: Georgia, serif;
-            font-size: clamp(36px, 6vw, 58px);
-            margin-bottom: 12px;
-        }
-
-        .hero p { color: #78665a; font-size: 17px; }
-
-        .container {
-            max-width: 680px;
-            margin: 20px auto 70px;
-            padding: 35px;
-            background: #fffaf3;
-            border-radius: 20px;
-            box-shadow: 0 12px 40px #35251e12;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin: 24px 0 12px;
-        }
-
-        select {
-            width: 100%;
-            padding: 15px;
-            border: 1px solid #dfd2c2;
-            border-radius: 10px;
-            background: white;
-            font-size: 16px;
-        }
-
-        button {
-            width: 100%;
-            margin-top: 30px;
-            padding: 17px;
-            background: #75452d;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover { background: #54301f; }
-        button:disabled { opacity: .6; cursor: wait; }
-
-        #result {
-            display: none;
-            margin-top: 30px;
-            padding: 25px;
-            background: #f5efe6;
-            border-radius: 14px;
-            line-height: 1.7;
-            white-space: pre-wrap;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #78665a;
-        }
-    </style>
+    <title>Coffee Barista</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 
-<header>
-    <div class="logo">☕ Coffee Barista</div>
-    <div>Powered by Gemini AI</div>
-</header>
+<header id="appTopbar"></header>
 
-<section class="hero">
-    <h1>Your mood. Your coffee.</h1>
-    <p>Tell us how you feel. Let AI brew something special.</p>
+<section id="coffeeStorySection" class="coffee-story-section" aria-label="Scroll-driven coffee crafting animation">
+    <div class="coffee-story-sticky">
+        <canvas id="coffeeStoryCanvas" class="coffee-story-canvas"></canvas>
+
+        <div class="story-hud">
+            <div class="story-copy-card">
+                <div class="story-badge-row">
+                    <span class="story-step-num" id="storyStepNumber">01</span>
+                    <span class="story-step-badge" id="storyStepBadge">STEP 01 / ROAST &amp; BURST</span>
+                </div>
+                <h1 class="story-title" id="storyStepTitle">Roasted Coffee Seeds Burst Open</h1>
+                <p class="story-desc" id="storyStepDesc">
+                    Scroll down to crack open sun-dried Arabica beans, releasing rich aromatic oils.
+                </p>
+
+                <div class="story-progress-track" aria-hidden="true">
+                    <div class="story-progress-fill" id="storyProgressFill"></div>
+                </div>
+
+                <div class="story-steps-nav" role="navigation" aria-label="Coffee crafting stages">
+                    <button type="button" class="story-step-btn active">1. Seed Burst</button>
+                    <button type="button" class="story-step-btn">2. Powder</button>
+                    <button type="button" class="story-step-btn">3. Brew &amp; Milk</button>
+                    <button type="button" class="story-step-btn">4. Sugar</button>
+                    <button type="button" class="story-step-btn">5. Delivered</button>
+                </div>
+
+                <div class="story-controls">
+                    <button type="button" class="btn-story-play" id="storyAutoPlayBtn">Auto-Brew Story</button>
+                    <a href="/brew.html" class="btn-story-skip">Open Brew Studio</a>
+                </div>
+            </div>
+
+            <div class="story-delivered-card" id="storyDeliveredCard">
+                <div class="delivered-tag">Cup Delivered Fresh</div>
+                <div class="delivered-text">
+                    Prepared for <strong id="storyDeliveredNickname">Guest</strong>
+                </div>
+                <a href="/brew.html" class="btn-story-play">Craft Your Mood Brew</a>
+            </div>
+        </div>
+
+        <div class="story-scroll-hint" id="storyScrollHint">
+            Scroll down to brew • Scroll up to rewind
+        </div>
+    </div>
 </section>
 
-<main class="container">
-    <label for="mood">How are you feeling today?</label>
-    <select id="mood">
-        <option value="sleepy">😴 Sleepy</option>
-        <option value="happy">😊 Happy</option>
-        <option value="stressed">😵 Stressed</option>
-        <option value="bored">🥱 Bored</option>
-        <option value="energetic">⚡ Energetic</option>
-        <option value="focused">🧠 Need focus</option>
-    </select>
-
-    <label for="temperature">What kind of coffee do you prefer?</label>
-    <select id="temperature">
-        <option value="any">Surprise me!</option>
-        <option value="hot">Hot coffee</option>
-        <option value="cold">Cold coffee</option>
-    </select>
-
-    <button id="brewButton" onclick="brewCoffee()">
-        ☕ Brew My Coffee
-    </button>
-
-    <div id="result"></div>
-</main>
-
-<footer>Made with ☕ and a little Bengaluru madness.</footer>
-
+<script src="/icons.js"></script>
+<script src="/shared.js"></script>
 <script>
-async function brewCoffee() {
-    const mood = document.getElementById("mood").value;
-    const temperature = document.getElementById("temperature").value;
-    const button = document.getElementById("brewButton");
-    const result = document.getElementById("result");
-
-    button.disabled = true;
-    button.textContent = "☕ Brewing your recommendation...";
-    result.style.display = "block";
-    result.textContent = "Your AI barista is thinking...";
-
-    try {
-        const response = await fetch(
-            `/coffee?mood=${encodeURIComponent(mood)}&temperature=${encodeURIComponent(temperature)}`
-        );
-
-        if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(`HTTP ${response.status}: ${errorText}`);
-        }
-
-        const recommendation = await response.text();
-        result.textContent = recommendation;
-
-    } catch (error) {
-        result.textContent = "Something went wrong. Please try again.";
-    } finally {
-        button.disabled = false;
-        button.textContent = "☕ Brew My Coffee";
-    }
-}
+    window.CafeShared.renderTopbar("home");
+    window.CafeShared.ensureUniqueNickname().then(nick => {
+        const el = document.getElementById("storyDeliveredNickname");
+        if (el) el.textContent = nick;
+    });
 </script>
-
+<script src="/coffee-story.js"></script>
 </body>
 </html>

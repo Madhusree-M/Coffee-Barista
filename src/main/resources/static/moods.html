@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Analytics | Coffee Barista</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header id="appTopbar"></header>
+
+<main class="page-shell">
+    <div class="page-header">
+        <h1>Mood Analytics</h1>
+        <a href="/brew.html" class="btn-outline">Brew a Cup</a>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">Total Brews</div>
+            <div class="kpi-value" id="kpiTotalBrews">--</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Trending Mood</div>
+            <div class="kpi-value" id="kpiTrendingMood">--</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Same Mood As You</div>
+            <div class="kpi-value" id="kpiSameMood">--</div>
+        </div>
+    </div>
+
+    <section class="card">
+        <div class="card-head">
+            <h2 id="chartCardTitle">Mood Distribution</h2>
+            <div class="chart-toggle" role="tablist" aria-label="Chart mode">
+                <button type="button" class="toggle-btn active" data-chart="bar" id="barModeBtn">Bars</button>
+                <button type="button" class="toggle-btn" data-chart="donut" id="donutModeBtn">Donut</button>
+            </div>
+        </div>
+
+        <div id="barChartView" class="bar-chart"></div>
+
+        <div id="donutChartView" class="donut-view hidden">
+            <div class="donut-svg-wrap">
+                <svg id="moodDonutSvg" viewBox="0 0 220 220" class="donut-svg" aria-label="Mood distribution donut chart"></svg>
+                <div class="donut-center">
+                    <div id="donutCenterIcon"></div>
+                    <div class="donut-center-count" id="donutCenterCount">0</div>
+                    <div class="donut-center-label" id="donutCenterLabel">Total Brews</div>
+                </div>
+            </div>
+            <div id="donutLegend" class="donut-legend"></div>
+        </div>
+    </section>
+</main>
+
+<script src="/icons.js"></script>
+<script src="/shared.js"></script>
+<script src="/moods.js"></script>
+</body>
+</html>

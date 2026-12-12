@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Passport | Coffee Barista</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header id="appTopbar"></header>
+
+<main class="page-shell">
+    <div class="page-header">
+        <h1>Coffee Passport</h1>
+        <a href="/brew.html" class="btn-outline">New Brew</a>
+    </div>
+
+    <section class="card">
+        <div class="card-head">
+            <h2 id="passportHeading">Loyalty Stamps (0/5)</h2>
+        </div>
+        <div class="stamps-row" id="stampsRow"></div>
+
+        <div class="passport-tabs">
+            <button type="button" class="tab-btn active" data-tab="history">Recent Brews</button>
+            <button type="button" class="tab-btn" data-tab="favorites">Saved Favorites</button>
+        </div>
+
+        <div id="passportList" class="passport-list"></div>
+    </section>
+
+    <section id="passportPreviewCard" class="card hidden">
+        <div class="result-header">
+            <div>
+                <div class="served-for">Prepared for <span id="previewNick" class="highlight-nick"></span></div>
+                <h3 id="previewTitle"></h3>
+            </div>
+        </div>
+        <div id="previewBody" class="recipe-body"></div>
+    </section>
+</main>
+
+<script src="/icons.js"></script>
+<script src="/shared.js"></script>
+<script src="/passport.js"></script>
+</body>
+</html>
